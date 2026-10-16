@@ -1637,9 +1637,14 @@ body.theme-book::before {
 
 .visual-quote-image-paqui img {
   aspect-ratio: 1;
+  width: min(100%, 340px);
   min-height: 0;
-  object-fit: contain;
-  background: #fff;
+  object-fit: cover;
+}
+
+.paqui-profile-portrait {
+  border-radius: 50% !important;
+  box-shadow: 0 18px 42px rgba(52, 28, 81, 0.2) !important;
 }
 
 .visual-quote-copy h2 {
