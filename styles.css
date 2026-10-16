@@ -1630,6 +1630,18 @@ body.theme-book::before {
   min-height: 420px;
 }
 
+.visual-quote-image-paqui {
+  display: grid;
+  place-items: center;
+}
+
+.visual-quote-image-paqui img {
+  aspect-ratio: 1;
+  min-height: 0;
+  object-fit: contain;
+  background: #fff;
+}
+
 .visual-quote-copy h2 {
   margin-top: 0;
 }
