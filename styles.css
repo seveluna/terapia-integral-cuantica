@@ -2149,8 +2149,16 @@ body.theme-book::before {
   margin: 0;
 }
 
+.modern-redesign .upcoming-course-feature + .upcoming-course-feature {
+  margin-top: clamp(46px, 7vw, 88px);
+}
+
 .modern-redesign .course-feature-copy {
   align-self: center;
+}
+
+.modern-redesign .course-feature-copy > h2 {
+  margin: 0 0 20px;
 }
 
 .modern-redesign .course-feature-copy > p {
@@ -2205,20 +2213,33 @@ body.theme-book::before {
 }
 
 .modern-redesign .course-feature-image {
-  min-height: 360px;
+  align-self: center;
+  min-height: 0;
   margin: 0;
   overflow: hidden;
   border-radius: 0;
+  aspect-ratio: 16 / 9;
 }
 
 .modern-redesign .course-feature-image img {
   width: 100%;
   max-width: none;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   display: block;
   object-fit: cover;
   object-position: center;
   transform: none;
+}
+
+.modern-redesign .course-feature-reverse .course-feature-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.modern-redesign .course-feature-reverse .course-feature-image {
+  grid-column: 1;
+  grid-row: 1;
 }
 
 @media (max-width: 720px) {
@@ -2240,7 +2261,13 @@ body.theme-book::before {
   }
 
   .modern-redesign .course-feature-image {
-    min-height: 260px;
+    min-height: 0;
+  }
+
+  .modern-redesign .course-feature-reverse .course-feature-copy,
+  .modern-redesign .course-feature-reverse .course-feature-image {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 
