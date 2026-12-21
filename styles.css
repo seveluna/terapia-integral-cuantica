@@ -2133,15 +2133,93 @@ body.theme-book::before {
   background: #39234f;
 }
 
-/* Upcoming courses form an editorial two-column feature rather than a card. */
-.modern-redesign .upcoming-course-feature {
+.modern-redesign .featured-testimonial {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
-  gap: clamp(32px, 6vw, 84px);
-  align-items: stretch;
-  padding: 34px 0;
+  grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.5fr);
+  gap: clamp(32px, 6vw, 82px);
+  align-items: end;
+  margin: 0 0 56px;
+  padding: clamp(32px, 5vw, 60px) 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+}
+
+.modern-redesign .featured-testimonial blockquote {
+  margin: 0;
+}
+
+.modern-redesign .featured-testimonial blockquote p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.modern-redesign .featured-testimonial .featured-testimonial-lead {
+  margin-top: 0;
+  color: #5b3e76;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.7rem);
+  line-height: 1.2;
+}
+
+.modern-redesign .featured-testimonial figcaption {
+  display: grid;
+  gap: 30px;
+}
+
+.modern-redesign .featured-testimonial figcaption strong,
+.modern-redesign .featured-testimonial figcaption span {
+  display: block;
+}
+
+.modern-redesign .featured-testimonial figcaption strong {
+  color: var(--forest);
+  font-size: 1.05rem;
+}
+
+.modern-redesign .featured-testimonial figcaption span {
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.modern-redesign .testimonial-audio {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.modern-redesign .testimonial-audio > span {
+  margin: 0 0 12px;
+  color: var(--forest);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.modern-redesign .testimonial-audio audio {
+  width: 100%;
+  height: 42px;
+}
+
+/* Courses use immersive editorial imagery rather than a split card layout. */
+.modern-redesign .upcoming-course-feature {
+  position: relative;
+  isolation: isolate;
+  min-height: 760px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(48px, 6vw, 78px);
+  background: #291a3b;
+  border: 0;
+  box-shadow: 0 30px 70px rgba(48, 28, 67, 0.2);
+}
+
+.modern-redesign .upcoming-course-feature::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(30, 18, 45, 0.97) 0%, rgba(39, 23, 55, 0.9) 43%, rgba(44, 27, 60, 0.45) 67%, rgba(44, 27, 60, 0.08) 100%);
 }
 
 .modern-redesign .upcoming-course-feature .section-heading {
@@ -2154,21 +2232,29 @@ body.theme-book::before {
 }
 
 .modern-redesign .course-feature-copy {
-  align-self: center;
+  position: relative;
+  z-index: 2;
+  width: min(62%, 720px);
 }
 
 .modern-redesign .course-feature-copy > h2 {
   margin: 0 0 20px;
+  color: #fffaf5;
+  text-shadow: 0 3px 28px rgba(20, 10, 31, 0.28);
 }
 
 .modern-redesign .course-feature-copy > p {
-  color: var(--muted);
+  color: rgba(255, 250, 245, 0.82);
   line-height: 1.75;
+}
+
+.modern-redesign .course-feature-copy > .eyebrow {
+  color: #e5c7a1;
 }
 
 .modern-redesign .course-lead {
   margin: 0 0 18px;
-  color: var(--forest) !important;
+  color: #fffaf5 !important;
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(1.45rem, 2.4vw, 2rem);
   line-height: 1.2 !important;
@@ -2185,7 +2271,7 @@ body.theme-book::before {
   grid-template-columns: 38px 1fr;
   gap: 14px;
   padding-top: 18px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .modern-redesign .course-benefits article > span {
@@ -2195,51 +2281,53 @@ body.theme-book::before {
 
 .modern-redesign .course-benefits h3 {
   margin: 0 0 6px;
-  color: var(--forest);
+  color: #fffaf5;
   font-family: "Manrope", sans-serif;
   font-size: 1rem;
 }
 
 .modern-redesign .course-benefits p {
   margin: 0;
-  color: var(--muted);
+  color: rgba(255, 250, 245, 0.76);
   font-size: 0.94rem;
   line-height: 1.65;
 }
 
 .modern-redesign .course-closing {
-  color: var(--forest) !important;
+  color: #fffaf5 !important;
   font-weight: 600;
 }
 
 .modern-redesign .course-feature-image {
-  align-self: center;
-  min-height: 0;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
   margin: 0;
   overflow: hidden;
   border-radius: 0;
-  aspect-ratio: 16 / 9;
 }
 
 .modern-redesign .course-feature-image img {
   width: 100%;
   max-width: none;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center;
+  object-position: center right;
   transform: none;
 }
 
-.modern-redesign .course-feature-reverse .course-feature-copy {
-  grid-column: 2;
-  grid-row: 1;
+.modern-redesign .upcoming-course-feature .contact-actions .button {
+  color: #39234f;
+  background: #fffaf5;
+  border-color: #fffaf5;
 }
 
-.modern-redesign .course-feature-reverse .course-feature-image {
-  grid-column: 1;
-  grid-row: 1;
+.modern-redesign .upcoming-course-feature .contact-actions .button:hover,
+.modern-redesign .upcoming-course-feature .contact-actions .button:focus-visible {
+  color: #fff;
+  background: #8d5bb0;
+  border-color: #8d5bb0;
 }
 
 @media (max-width: 720px) {
@@ -2255,19 +2343,31 @@ body.theme-book::before {
   }
 
   .modern-redesign .upcoming-course-feature {
+    min-height: 0;
+    display: block;
+    padding: clamp(300px, 82vw, 390px) 22px 38px;
+    background: #291a3b;
+    box-shadow: 0 22px 48px rgba(48, 28, 67, 0.16);
+  }
+
+  .modern-redesign .featured-testimonial {
     grid-template-columns: 1fr;
     gap: 28px;
-    padding: 28px 0;
+    margin-bottom: 44px;
+  }
+
+  .modern-redesign .upcoming-course-feature::after {
+    background: linear-gradient(180deg, rgba(35, 20, 49, 0.05) 0%, rgba(35, 20, 49, 0.18) 18%, rgba(35, 20, 49, 0.94) 31%, #291a3b 42%, #291a3b 100%);
+  }
+
+  .modern-redesign .course-feature-copy {
+    width: 100%;
   }
 
   .modern-redesign .course-feature-image {
-    min-height: 0;
-  }
-
-  .modern-redesign .course-feature-reverse .course-feature-copy,
-  .modern-redesign .course-feature-reverse .course-feature-image {
-    grid-column: auto;
-    grid-row: auto;
+    right: 0;
+    bottom: auto;
+    height: clamp(320px, 88vw, 410px);
   }
 }
 
