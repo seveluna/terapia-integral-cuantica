@@ -2149,6 +2149,61 @@ body.theme-book::before {
   margin: 0;
 }
 
+.modern-redesign .course-feature-copy {
+  align-self: center;
+}
+
+.modern-redesign .course-feature-copy > p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.modern-redesign .course-lead {
+  margin: 0 0 18px;
+  color: var(--forest) !important;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  line-height: 1.2 !important;
+}
+
+.modern-redesign .course-benefits {
+  display: grid;
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.modern-redesign .course-benefits article {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.modern-redesign .course-benefits article > span {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.modern-redesign .course-benefits h3 {
+  margin: 0 0 6px;
+  color: var(--forest);
+  font-family: "Manrope", sans-serif;
+  font-size: 1rem;
+}
+
+.modern-redesign .course-benefits p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.modern-redesign .course-closing {
+  color: var(--forest) !important;
+  font-weight: 600;
+}
+
 .modern-redesign .course-feature-image {
   min-height: 360px;
   margin: 0;
