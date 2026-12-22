@@ -2200,6 +2200,78 @@ body.theme-book::before {
   height: 42px;
 }
 
+.modern-redesign .testimonial-evidence,
+.modern-redesign .audio-testimonials {
+  margin-top: clamp(58px, 8vw, 96px);
+}
+
+.modern-redesign .testimonial-subheading {
+  max-width: 720px;
+  margin-bottom: 30px;
+}
+
+.modern-redesign .testimonial-subheading h3 {
+  margin: 0;
+  color: #5b3e76;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  line-height: 1.12;
+}
+
+.modern-redesign .testimonial-message-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.modern-redesign .testimonial-message-grid a {
+  display: block;
+  overflow: hidden;
+  background: #f7f3ed;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 42px rgba(62, 42, 78, 0.1);
+}
+
+.modern-redesign .testimonial-message-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+  object-fit: contain;
+  transition: transform 280ms ease;
+}
+
+.modern-redesign .testimonial-message-grid a:hover img,
+.modern-redesign .testimonial-message-grid a:focus-visible img {
+  transform: scale(1.025);
+}
+
+.modern-redesign .audio-testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(24px, 5vw, 64px);
+  border-top: 1px solid var(--line);
+}
+
+.modern-redesign .audio-testimonial-grid article {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.modern-redesign .audio-testimonial-grid span {
+  display: block;
+  margin-bottom: 13px;
+  color: var(--forest);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.modern-redesign .audio-testimonial-grid audio {
+  width: 100%;
+  height: 42px;
+}
+
 /* Courses use immersive editorial imagery rather than a split card layout. */
 .modern-redesign .upcoming-course-feature {
   --course-parallax-y: 0px;
@@ -2357,6 +2429,11 @@ body.theme-book::before {
     grid-template-columns: 1fr;
     gap: 28px;
     margin-bottom: 44px;
+  }
+
+  .modern-redesign .testimonial-message-grid,
+  .modern-redesign .audio-testimonial-grid {
+    grid-template-columns: 1fr;
   }
 
   .modern-redesign .upcoming-course-feature::after {
