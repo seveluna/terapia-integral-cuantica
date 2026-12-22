@@ -28,6 +28,47 @@ if (stickyHeader) {
   window.addEventListener("scroll", updateHeaderAppearance, { passive: true });
 }
 
+const courseParallaxSections = [
+  ...document.querySelectorAll(".upcoming-course-feature"),
+];
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (courseParallaxSections.length && !prefersReducedMotion) {
+  let parallaxFrameRequested = false;
+
+  const updateCourseParallax = () => {
+    const viewportHeight = window.innerHeight;
+    const maxOffset = window.innerWidth <= 720 ? 18 : 55;
+
+    courseParallaxSections.forEach((section) => {
+      const rect = section.getBoundingClientRect();
+
+      if (rect.bottom < 0 || rect.top > viewportHeight) return;
+
+      const progress = (viewportHeight - rect.top) / (viewportHeight + rect.height);
+      const offset = (progress - 0.5) * maxOffset * 2;
+      section.style.setProperty(
+        "--course-parallax-y",
+        `${Math.max(-maxOffset, Math.min(maxOffset, offset)).toFixed(1)}px`
+      );
+    });
+
+    parallaxFrameRequested = false;
+  };
+
+  const requestCourseParallaxUpdate = () => {
+    if (parallaxFrameRequested) return;
+    parallaxFrameRequested = true;
+    window.requestAnimationFrame(updateCourseParallax);
+  };
+
+  requestCourseParallaxUpdate();
+  window.addEventListener("scroll", requestCourseParallaxUpdate, { passive: true });
+  window.addEventListener("resize", requestCourseParallaxUpdate);
+}
+
 document.querySelectorAll("[data-slider]").forEach((slider) => {
   const track = slider.querySelector("[data-slider-track]");
   const slides = [...track.children];

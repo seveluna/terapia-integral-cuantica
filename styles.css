@@ -2202,6 +2202,7 @@ body.theme-book::before {
 
 /* Courses use immersive editorial imagery rather than a split card layout. */
 .modern-redesign .upcoming-course-feature {
+  --course-parallax-y: 0px;
   position: relative;
   isolation: isolate;
   min-height: 760px;
@@ -2310,11 +2311,13 @@ body.theme-book::before {
 .modern-redesign .course-feature-image img {
   width: 100%;
   max-width: none;
-  height: 100%;
+  height: calc(100% + 140px);
+  margin-top: -70px;
   display: block;
   object-fit: cover;
   object-position: center right;
-  transform: none;
+  transform: translate3d(0, var(--course-parallax-y), 0) scale(1.015);
+  will-change: transform;
 }
 
 .modern-redesign .upcoming-course-feature .contact-actions .button {
@@ -2368,6 +2371,20 @@ body.theme-book::before {
     right: 0;
     bottom: auto;
     height: clamp(320px, 88vw, 410px);
+  }
+
+  .modern-redesign .course-feature-image img {
+    height: calc(100% + 70px);
+    margin-top: -35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modern-redesign .course-feature-image img {
+    height: 100%;
+    margin-top: 0;
+    transform: none;
+    will-change: auto;
   }
 }
 
