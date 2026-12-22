@@ -2490,7 +2490,13 @@ body.modern-redesign.theme-book::before {
 
 .modern-redesign.theme-book .site-header.simple .brand,
 .modern-redesign.theme-book .site-header.simple .brand-copy small,
+.modern-redesign.theme-book .site-header.simple .site-nav a,
 .modern-redesign.theme-book .site-header.simple .button-ghost {
+  color: #ffffff;
+}
+
+.modern-redesign.theme-book .site-header.simple .site-nav a:hover,
+.modern-redesign.theme-book .site-header.simple .site-nav a:focus-visible {
   color: #ffffff;
 }
 
