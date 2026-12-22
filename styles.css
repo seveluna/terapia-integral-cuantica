@@ -2465,23 +2465,6 @@ body.theme-book::before {
   }
 }
 
-/* Show the complete Circle of the Soul artwork without the legacy crop. */
-.modern-redesign .circle-soul-image {
-  height: auto;
-  aspect-ratio: 1 / 1;
-  background: rgba(255, 255, 255, 0.34);
-}
-
-.modern-redesign .circle-soul-image img {
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-  object-position: center;
-  transform: none;
-}
-
 /* The book page shares the same lilac-and-cream atmosphere as the home. */
 body.modern-redesign.theme-book {
   background:
