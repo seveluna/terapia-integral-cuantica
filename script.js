@@ -35,12 +35,16 @@ const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-if (courseParallaxSections.length && !prefersReducedMotion) {
+if (courseParallaxSections.length) {
   let parallaxFrameRequested = false;
 
   const updateCourseParallax = () => {
     const viewportHeight = window.innerHeight;
-    const maxOffset = window.innerWidth <= 720 ? 18 : 55;
+    const maxOffset = prefersReducedMotion
+      ? 10
+      : window.innerWidth <= 720
+        ? 42
+        : 100;
 
     courseParallaxSections.forEach((section) => {
       const rect = section.getBoundingClientRect();
