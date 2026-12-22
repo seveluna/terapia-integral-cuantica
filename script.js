@@ -41,9 +41,9 @@ if (courseParallaxSections.length) {
   const updateCourseParallax = () => {
     const viewportHeight = window.innerHeight;
     const maxOffset = prefersReducedMotion
-      ? 10
+      ? 8
       : window.innerWidth <= 720
-        ? 42
+        ? 12
         : 100;
 
     courseParallaxSections.forEach((section) => {
