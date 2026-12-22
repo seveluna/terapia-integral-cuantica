@@ -23,6 +23,86 @@ document.querySelectorAll("[data-current-year]").forEach((node) => {
   node.textContent = new Date().getFullYear();
 });
 
+const testimonialAudioElements = [
+  ...document.querySelectorAll(
+    ".testimonial-audio audio, .audio-testimonial-grid audio"
+  ),
+];
+
+const formatAudioTime = (seconds) => {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.floor(seconds % 60)
+    .toString()
+    .padStart(2, "0");
+  return `${minutes}:${remainingSeconds}`;
+};
+
+testimonialAudioElements.forEach((audio, index) => {
+  audio.classList.add("audio-player-source");
+
+  const player = document.createElement("div");
+  player.className = "brand-audio-player";
+
+  const playButton = document.createElement("button");
+  playButton.className = "audio-play-button";
+  playButton.type = "button";
+  playButton.setAttribute("aria-label", `Reproducir testimonio ${index + 1}`);
+
+  const progress = document.createElement("input");
+  progress.className = "audio-progress";
+  progress.type = "range";
+  progress.min = "0";
+  progress.max = "1000";
+  progress.value = "0";
+  progress.setAttribute("aria-label", `Progreso del testimonio ${index + 1}`);
+
+  const time = document.createElement("output");
+  time.className = "audio-time";
+  time.textContent = "0:00 / 0:00";
+
+  player.append(playButton, progress, time);
+  audio.insertAdjacentElement("afterend", player);
+
+  const syncAudioPlayer = () => {
+    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    const value = duration ? (audio.currentTime / duration) * 1000 : 0;
+    progress.value = String(value);
+    progress.style.setProperty("--audio-progress", `${value / 10}%`);
+    time.textContent = `${formatAudioTime(audio.currentTime)} / ${formatAudioTime(duration)}`;
+  };
+
+  playButton.addEventListener("click", () => {
+    if (audio.paused) {
+      testimonialAudioElements.forEach((otherAudio) => {
+        if (otherAudio !== audio) otherAudio.pause();
+      });
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
+  });
+
+  progress.addEventListener("input", () => {
+    if (!Number.isFinite(audio.duration)) return;
+    audio.currentTime = (Number(progress.value) / 1000) * audio.duration;
+    syncAudioPlayer();
+  });
+
+  audio.addEventListener("loadedmetadata", syncAudioPlayer);
+  audio.addEventListener("timeupdate", syncAudioPlayer);
+  audio.addEventListener("play", () => {
+    playButton.classList.add("is-playing");
+    playButton.setAttribute("aria-label", `Pausar testimonio ${index + 1}`);
+  });
+  audio.addEventListener("pause", () => {
+    playButton.classList.remove("is-playing");
+    playButton.setAttribute("aria-label", `Reproducir testimonio ${index + 1}`);
+  });
+  audio.addEventListener("ended", syncAudioPlayer);
+  syncAudioPlayer();
+});
+
 if (stickyHeader) {
   const updateHeaderAppearance = () => {
     stickyHeader.classList.toggle("is-scrolled", window.scrollY > 24);
@@ -141,116 +221,6 @@ document.querySelectorAll("[data-paypal-link]").forEach((link) => {
       window.alert(
         `Falta configurar el enlace de PayPal para ${label}. Pega el link real en index.html antes de publicar.`
       );
-    }
-  });
-});
-
-const modalTriggers = document.querySelectorAll("[data-open-modal]");
-
-modalTriggers.forEach((trigger) => {
-  trigger.addEventListener("click", (event) => {
-    event.preventDefault();
-    const modalId = trigger.dataset.openModal;
-    const modal = document.getElementById(modalId);
-
-    if (!modal) return;
-
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  });
-});
-
-const closeModal = (modal) => {
-  modal.classList.remove("is-open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-};
-
-document.querySelectorAll(".retreat-modal").forEach((modal) => {
-  modal.querySelectorAll("[data-close-modal]").forEach((node) => {
-    node.addEventListener("click", () => closeModal(modal));
-  });
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return;
-
-  document.querySelectorAll(".retreat-modal.is-open").forEach((modal) => {
-    closeModal(modal);
-  });
-});
-
-const firebaseRetreatFormConfig = {
-  projectId: "terapias-78b5e",
-  apiKey: "AIzaSyDmJdabu_lCYy1DWI9UP8tS1j5abGIj27o",
-  collection: "retreatLeads",
-};
-
-const saveRetreatLead = async (payload) => {
-  if (!firebaseRetreatFormConfig.apiKey) {
-    return { saved: false, reason: "missing-api-key" };
-  }
-
-  const endpoint = `https://firestore.googleapis.com/v1/projects/${firebaseRetreatFormConfig.projectId}/databases/(default)/documents/${firebaseRetreatFormConfig.collection}?key=${firebaseRetreatFormConfig.apiKey}`;
-
-  const fields = Object.fromEntries(
-    Object.entries(payload).map(([key, value]) => [key, { stringValue: String(value ?? "") }])
-  );
-
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ fields }),
-  });
-
-  if (!response.ok) {
-    throw new Error("No se pudo guardar el lead del retiro.");
-  }
-
-  return { saved: true };
-};
-
-document.querySelectorAll("[data-retreat-form]").forEach((form) => {
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const submitButton = form.querySelector('button[type="submit"]');
-    const note = form.querySelector("[data-retreat-form-note]");
-    const paypalUrl = form.dataset.paypalUrl;
-    const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
-
-    payload.createdAt = new Date().toISOString();
-    payload.origin = window.location.href;
-
-    submitButton?.setAttribute("disabled", "disabled");
-    if (note) {
-      note.textContent = "Estamos preparando tu siguiente paso…";
-      note.classList.remove("is-success");
-    }
-
-    try {
-      localStorage.setItem("retreatInterestDraft", JSON.stringify(payload));
-      await saveRetreatLead(payload);
-
-      if (note) {
-        note.textContent = "Todo listo. Te llevamos ahora a PayPal para completar la reserva.";
-        note.classList.add("is-success");
-      }
-
-      window.setTimeout(() => {
-        window.location.href = paypalUrl;
-      }, 700);
-    } catch (error) {
-      console.error(error);
-      if (note) {
-        note.textContent =
-          "Tus datos se han preparado, pero ha fallado el guardado automático. Revisa la configuración de Firebase antes de publicar.";
-      }
-      submitButton?.removeAttribute("disabled");
     }
   });
 });

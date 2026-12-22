@@ -344,9 +344,10 @@
             <p class="retreat-price">Desde 597 EUR</p>
             <a
               class="button"
-              href="#formulario-retiro"
-              data-open-modal="formulario-retiro"
-            >Apuntarme a la lista de espera</a>
+              href="https://wa.me/34629202715?text=Hola%20Paqui%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20el%20retiro%20Renacer%20Cu%C3%A1ntico."
+              target="_blank"
+              rel="noreferrer"
+            >Quiero información sobre el retiro</a>
           </div>
         </div>
       </section>
@@ -632,75 +633,6 @@
       </div>
     </footer>
 
-    <div class="retreat-modal" id="formulario-retiro" aria-hidden="true">
-      <div class="retreat-modal-backdrop" data-close-modal></div>
-      <div class="retreat-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="retreat-modal-title">
-        <button class="retreat-modal-close" type="button" aria-label="Cerrar formulario" data-close-modal>&times;</button>
-        <div class="section-heading narrow">
-          <p class="eyebrow">Formulario del retiro</p>
-          <h2 id="retreat-modal-title">Si sientes que este retiro puede ser para ti, puedes dejar aquí tus datos y tu preferencia.</h2>
-          <p>
-            Completa este paso y después podrás continuar a la reserva con PayPal si ya quieres asegurar tu plaza.
-          </p>
-        </div>
-        <form
-          class="retreat-interest-form"
-          data-retreat-form
-          data-paypal-url="https://www.paypal.com/ncp/payment/7JB9PLMHAYT2L"
-        >
-          <div class="retreat-form-grid">
-            <label>
-              Nombre y apellidos
-              <input type="text" name="name" autocomplete="name" placeholder="Tu nombre completo" required>
-            </label>
-            <label>
-              Email
-              <input type="email" name="email" autocomplete="email" placeholder="tu@email.com" required>
-            </label>
-            <label>
-              Teléfono
-              <input type="tel" name="phone" autocomplete="tel" placeholder="Tu teléfono" required>
-            </label>
-            <label>
-              Ciudad o país
-              <input type="text" name="location" autocomplete="address-level2" placeholder="Desde dónde vendrías">
-            </label>
-            <label>
-              ¿Cómo prefieres asistir?
-              <select name="attendance_preference" required>
-                <option value="">Selecciona una opción</option>
-                <option value="quiero-reservar">Quiero reservar ya</option>
-                <option value="quiero-mas-info">Quiero más información primero</option>
-                <option value="tengo-que-valorar-fechas">Tengo que valorar fechas</option>
-              </select>
-            </label>
-            <label>
-              ¿Cómo supiste de Paqui?
-              <input type="text" name="source" placeholder="Instagram, recomendación, libro, entrevista...">
-            </label>
-          </div>
-          <label>
-            ¿Qué te está llamando de este retiro?
-            <textarea name="motivation" rows="4" placeholder="Cuéntale brevemente qué estás viviendo o qué te gustaría transformar" required></textarea>
-          </label>
-          <label>
-            ¿Hay algo importante que quieras que sepamos?
-            <textarea name="notes" rows="3" placeholder="Disponibilidad, dudas, situación personal, necesidades..."></textarea>
-          </label>
-          <label class="checkbox retreat-form-consent">
-            <input type="checkbox" name="consent" required>
-            <span>He leído la información y acepto que Paqui o su equipo puedan contactarme para gestionar mi interés en el retiro.</span>
-          </label>
-          <div class="retreat-form-actions">
-            <button class="button" type="submit">Enviar y continuar a PayPal</button>
-            <button class="button button-ghost" type="button" data-close-modal>Seguir mirando</button>
-          </div>
-          <p class="retreat-form-note" data-retreat-form-note>
-            Primero recogemos tus datos y después te llevamos a la reserva con PayPal.
-          </p>
-        </form>
-      </div>
-    </div>
   </div>
 
   <script src="./script.js"></script>
