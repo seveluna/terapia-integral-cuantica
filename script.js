@@ -19,6 +19,10 @@ document
 
 const stickyHeader = document.querySelector(".modern-redesign .site-header");
 
+document.querySelectorAll("[data-current-year]").forEach((node) => {
+  node.textContent = new Date().getFullYear();
+});
+
 if (stickyHeader) {
   const updateHeaderAppearance = () => {
     stickyHeader.classList.toggle("is-scrolled", window.scrollY > 24);

@@ -2464,6 +2464,108 @@ body.theme-book::before {
   }
 }
 
+.site-footer {
+  width: 100vw;
+  margin-top: clamp(80px, 10vw, 140px);
+  margin-left: 50%;
+  padding: clamp(48px, 7vw, 82px) max(24px, calc((100vw - var(--max-width)) / 2));
+  color: rgba(255, 255, 255, 0.78);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(166, 112, 193, 0.24), transparent 30%),
+    #241739;
+  transform: translateX(-50%);
+}
+
+.site-footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(160px, 0.55fr) minmax(250px, 0.8fr);
+  gap: clamp(38px, 7vw, 100px);
+}
+
+.site-footer .brand {
+  color: #fff;
+}
+
+.site-footer .brand-copy small {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.site-footer .brand-mark {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.footer-brand > p,
+.footer-contact p {
+  max-width: 470px;
+  margin: 24px 0 0;
+  line-height: 1.75;
+}
+
+.footer-nav,
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-nav > strong,
+.footer-contact > strong {
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-nav a,
+.footer-contact a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible,
+.footer-contact a:hover,
+.footer-contact a:focus-visible {
+  color: #fff;
+  transform: translateX(3px);
+}
+
+.footer-contact p {
+  margin: 0 0 8px;
+}
+
+.site-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: clamp(42px, 6vw, 70px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 720px) {
+  .site-footer {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .site-footer-inner {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .site-footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
 /* The book page shares the same lilac-and-cream atmosphere as the home. */
 body.modern-redesign.theme-book {
   background:
