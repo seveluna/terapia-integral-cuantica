@@ -39,6 +39,7 @@
 
 .modern-redesign .page-shell {
   position: relative;
+  padding-bottom: 0;
 }
 
 .modern-redesign .site-header {
